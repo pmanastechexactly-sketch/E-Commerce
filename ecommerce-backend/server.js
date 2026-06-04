@@ -1,4 +1,5 @@
 // server.js
+const path = require('path');
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
@@ -22,6 +23,8 @@ app.use(express.json()); // Body parser
 // Add this line after your other middleware (app.use)
 app.use('/api/users', userRoutes);
 app.use('/api/products', productRoutes);
+
+app.use('/uploads', express.static(path.join(__dirname, '/uploads')));
 
 // Basic Route
 app.get('/', (req, res) => {
